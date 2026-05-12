@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nazrani — Tech Stack Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true, theme: 'dark', fontFamily: 'Inter'});</script>
+</head>
+<body>
+  
+  <!-- Category Header -->
+  <div class="category-header" id="catHeader" style="opacity: 0;">
+    <div class="cat-title"><span id="catName">Category</span></div>
+    <button class="cat-skip-btn" id="nextCatBtn">Skip to next section ›</button>
+  </div>
+
+  <div class="deck">
+
+    <!-- Slide 0: Title (Index 0) -->
+    <section class="slide active" data-bg="gradient-warm" data-category="Intro">
+      <div class="slide-content center-content">
+        <span class="eyebrow animate-in">Technical Architecture Review</span>
+        <h1 class="title-hero animate-in delay-1">Nazrani<span class="dot">.</span>com</h1>
+        <p class="subtitle animate-in delay-2">B2C Heritage Storefront — MVP Tech Stack & Rationale</p>
+        <div class="meta animate-in delay-3">
+          <span>Signet Solutions</span>
+          <span class="divider">•</span>
+          <span>May 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 1: Agenda (Index 1) -->
+    <section class="slide" data-bg="dark" data-category="Agenda">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Overview</span>
+        <h2 class="animate-in delay-1">What We'll Cover</h2>
+        <div class="agenda-grid animate-in delay-2">
+          <div class="agenda-item clickable" data-target="2">
+            <div class="agenda-num">01</div>
+            <div class="agenda-label">Frontend Stack</div>
+            <div class="agenda-desc">Next.js 16, CSS Modules, Zustand, TanStack Query, Zod</div>
+          </div>
+          <div class="agenda-item clickable" data-target="6">
+            <div class="agenda-num">02</div>
+            <div class="agenda-label">Backend Stack</div>
+            <div class="agenda-desc">FastAPI, PostgreSQL 16, Redis</div>
+          </div>
+          <div class="agenda-item clickable" data-target="8">
+            <div class="agenda-num">03</div>
+            <div class="agenda-label">Cloud & Services</div>
+            <div class="agenda-desc">AWS Cognito, S3, SES, Razorpay, IndiaShipments</div>
+          </div>
+          <div class="agenda-item clickable" data-target="10">
+            <div class="agenda-num">04</div>
+            <div class="agenda-label">AI Dev Workflow</div>
+            <div class="agenda-desc">5-Agent Handoff Protocol & AI Loop</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Frontend - Next.js (Index 2) -->
+    <section class="slide" data-bg="dark" data-category="Frontend">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Frontend · Core Framework</span>
+        <h2 class="animate-in delay-1">Next.js 16 + React 19</h2>
+        <div class="two-col animate-in delay-2">
+          <div class="col">
+            <h3 class="col-title why">Why We Chose It</h3>
+            <ul>
+              <li><strong>Hybrid Rendering</strong> — We split rendering based on the exact needs of each route:
+                <ul style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+                  <li><strong>SSR (Server-Side Rendering):</strong> Shop Catalog, Individual Product Pages, Category Browsing, Blog/Journal, and Legal Pages.</li>
+                  <li><strong>CSR (Client-Side Rendering):</strong> Interactive Shopping Cart, Secure Checkout Flow, User Dashboard, Order Tracking, and Modal Galleries.</li>
+                </ul>
+              </li>
+              <li><strong>Server Components</strong> — Data fetching happens on the server. The browser receives pure HTML, not a loading spinner.</li>
+              <li><strong>Built-in Image Optimization</strong> — Automatic lazy-loading, WebP conversion, responsive srcset.</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="col-title tradeoff">Trade-offs</h3>
+            <ul>
+              <li>Steeper learning curve vs. plain React/Vite.</li>
+              <li>Server-side rendering requires a Node.js runtime (not just a static CDN).</li>
+            </ul>
+            <h3 class="col-title vs" style="margin-top:1.5rem">Why Not…</h3>
+            <ul class="compare-list">
+              <li><strong>Vite + React SPA?</strong> — No SSR = poor SEO for product pages. Google needs indexable HTML.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Vanilla CSS (Index 3) -->
+    <section class="slide" data-bg="dark" data-category="Frontend">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Frontend · Styling</span>
+        <h2 class="animate-in delay-1">CSS Modules + Custom Properties</h2>
+        <div class="two-col animate-in delay-2">
+          <div class="col">
+            <h3 class="col-title why">Why We Chose It</h3>
+            <ul>
+              <li><strong>Perfect Prototype Fidelity</strong> — We are migrating a highly bespoke, custom-designed prototype. Standard CSS allows 1:1 visual mapping.</li>
+              <li><strong>Component Isolation</strong> — CSS Modules strictly scope styles to their component. No global style leakage or class name collisions.</li>
+              <li><strong>Clean HTML</strong> — The DOM remains clean and semantic, making it easier to debug compared to hundreds of utility classes.</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="col-title tradeoff">Trade-offs</h3>
+            <ul>
+              <li>Requires developers to jump between TSX and CSS files to apply styles.</li>
+              <li>We must manually manage design tokens (colors, spacing) in globals.css.</li>
+            </ul>
+            <h3 class="col-title vs" style="margin-top:1.5rem">Why Not Tailwind CSS?</h3>
+            <ul class="compare-list">
+              <li>Our design relies on complex gradients, custom borders, and bespoke typography that requires escaping Tailwind's utility system constantly. Pure CSS gives us total, unopinionated control.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: State Management (Index 4) -->
+    <section class="slide" data-bg="dark" data-category="Frontend">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Frontend · State Management</span>
+        <h2 class="animate-in delay-1">Zustand & TanStack Query</h2>
+        <div class="split-cards animate-in delay-2">
+          <div class="state-card client">
+            <div class="card-badge">Client State</div>
+            <h3>Zustand</h3>
+            <p>Manages transient, local UI state without prop-drilling or Redux boilerplate.</p>
+            <ul>
+              <li><strong>How it works:</strong> Creates tiny, isolated hooks to share state across the app.</li>
+              <li><strong>Use cases:</strong> Shopping cart contents, UI toggles (sidebar, modals).</li>
+              <li><strong>Advantage:</strong> ~1 KB size, zero Context API re-render issues.</li>
+            </ul>
+          </div>
+          <div class="state-card server">
+            <div class="card-badge">Server State</div>
+            <h3>TanStack Query</h3>
+            <p>Handles the complexity of async data fetching and caching.</p>
+            <ul>
+              <li><strong>How it works:</strong> Wraps fetch requests to auto-cache data and manage loading/error states.</li>
+              <li><strong>Use cases:</strong> Product listings, checkout sync, order history.</li>
+              <li><strong>Advantage:</strong> Built-in Stale-While-Revalidate, automatic retries, and request deduplication.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Validation (Index 5) -->
+    <section class="slide" data-bg="dark" data-category="Frontend">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Frontend · Validation</span>
+        <h2 class="animate-in delay-1">React Hook Form + Zod</h2>
+        <div class="two-col animate-in delay-2">
+          <div class="col">
+            <h3 class="col-title why">How It Works</h3>
+            <ul>
+              <li><strong>Zod Schema</strong> — Define your validation rules once (e.g., "phone must be 10 digits").</li>
+              <li><strong>Frontend uses it</strong> — React Hook Form applies the Zod schema to validate forms instantly in the browser.</li>
+              <li><strong>Backend mirrors it</strong> — FastAPI's Pydantic models follow the same rules, ensuring the API rejects the exact same invalid inputs.</li>
+            </ul>
+            <div class="highlight-box">
+              <strong>Result:</strong> Validation parity. What the user sees as invalid on the form is guaranteed to be invalid on the server. No surprises.
+            </div>
+          </div>
+          <div class="col">
+            <h3 class="col-title tradeoff">Trade-offs</h3>
+            <ul>
+              <li>Requires discipline to keep Zod schemas and Pydantic models in sync.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Backend - FastAPI (Index 6) -->
+    <section class="slide" data-bg="gradient-cool" data-category="Backend">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Backend · Core Framework</span>
+        <h2 class="animate-in delay-1">FastAPI (Python)</h2>
+        <div class="two-col animate-in delay-2">
+          <div class="col">
+            <h3 class="col-title why">Why We Chose It</h3>
+            <ul>
+              <li><strong>Async-first</strong> — Built on Python's asyncio. Exceptionally fast at handling concurrent I/O operations (like database calls and external API requests).</li>
+              <li><strong>Auto-generated OpenAPI docs</strong> — Write Python code → get Swagger UI for free → auto-generate TypeScript API clients for the frontend.</li>
+              <li><strong>Data Pipeline Ready</strong> — Being in Python means we can easily integrate machine learning, forecasting, and data science libraries in the future.</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="col-title tradeoff">Trade-offs</h3>
+            <ul>
+              <li>Less "batteries included" than traditional MVCs (we wire our own DB layer).</li>
+            </ul>
+            <h3 class="col-title vs" style="margin-top:1.5rem">Why Not Node.js / Express?</h3>
+            <ul class="compare-list">
+              <li>While Express is popular, it requires extensive manual boilerplate for validation and OpenAPI spec generation. FastAPI integrates type validation natively with Pydantic and automatically outputs the spec, drastically speeding up frontend integration.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: PostgreSQL (Index 7) -->
+    <section class="slide" data-bg="dark" data-category="Backend">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Backend · Database</span>
+        <h2 class="animate-in delay-1">PostgreSQL 16</h2>
+        <div class="two-col animate-in delay-2">
+          <div class="col">
+            <h3 class="col-title why">Why We Chose It</h3>
+            <ul>
+              <li><strong>ACID Compliance</strong> — If 2 customers try to buy the last item simultaneously, only 1 succeeds. No overselling.</li>
+              <li><strong>Optimistic Locking</strong> — <code>UPDATE inventory SET qty = qty - 1 WHERE qty >= 1</code> inside a transaction guarantees data integrity.</li>
+              <li><strong>JSON support</strong> — JSONB columns for flexible product metadata without sacrificing relational structure.</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="col-title tradeoff">Trade-offs</h3>
+            <ul>
+              <li>Requires more upfront schema design than NoSQL.</li>
+            </ul>
+            <h3 class="col-title vs" style="margin-top:1.5rem">Why Not MongoDB?</h3>
+            <ul class="compare-list">
+              <li>MongoDB lacks robust multi-document transaction guarantees by default. E-commerce requires strict relational integrity between Orders, Inventory, and Financial Ledgers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Cloud Services (Index 8) -->
+    <section class="slide" data-bg="gradient-cool" data-category="Cloud">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Infrastructure · Cloud Services</span>
+        <h2 class="animate-in delay-1">AWS + Third-Party Integrations</h2>
+        <div class="services-grid animate-in delay-2">
+          <div class="service-card">
+            <div class="service-icon">🔐</div>
+            <h4>AWS Cognito</h4>
+            <p>Auth, OTP, JWT tokens. We never store passwords ourselves.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📦</div>
+            <h4>AWS S3</h4>
+            <p>Product images, invoice PDFs, static assets.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">✉️</div>
+            <h4>AWS SES</h4>
+            <p>Transactional emails. Highly scalable and cost-effective.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">⚡</div>
+            <h4>Redis</h4>
+            <p>Session store + rate limiting. Sliding-window counters per user.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">💳</div>
+            <h4>Razorpay</h4>
+            <p>UPI, Cards, NetBanking. Minimizes our PCI compliance scope.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🚚</div>
+            <h4>IndiaShipments</h4>
+            <p>API-first courier aggregation. Auto-tracking webhooks.</p>
+          </div>
+        </div>
+        <div class="insight animate-in delay-3">
+          <strong>Data residency:</strong> All AWS services locked to <code>ap-south-1</code> (Mumbai) for DPDP Act compliance.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Architecture Diagram (Index 9) -->
+    <section class="slide" data-bg="dark" data-category="Cloud">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Architecture · Full Picture</span>
+        <h2 class="animate-in delay-1">System Architecture Overview</h2>
+        <div class="arch-diagram animate-in delay-2">
+          <div class="arch-row">
+            <div class="arch-box frontend-box">
+              <div class="arch-title">Frontend</div>
+              <div class="arch-detail">Next.js 16 · React 19<br>CSS Modules<br>Zustand · TanStack Query</div>
+            </div>
+            <div class="arch-connector">← Cognito JWT →</div>
+            <div class="arch-box backend-box">
+              <div class="arch-title">Backend API</div>
+              <div class="arch-detail">FastAPI · Python<br>/internal/* (auth'd)<br>/api/v1/* (webhooks)</div>
+            </div>
+          </div>
+          <div class="arch-row-bottom">
+            <div class="arch-box db-box">
+              <div class="arch-title">PostgreSQL 16</div>
+              <div class="arch-detail">ACID · Optimistic Locking<br>Audit Log · JSONB</div>
+            </div>
+            <div class="arch-box cache-box">
+              <div class="arch-title">Redis</div>
+              <div class="arch-detail">Sessions<br>Rate Limiting</div>
+            </div>
+            <div class="arch-box ext-box">
+              <div class="arch-title">External</div>
+              <div class="arch-detail">Cognito · S3 · SES<br>Razorpay · Shipper</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: AI Workflow Loop (Index 10) -->
+    <section class="slide" data-bg="gradient-warm" data-category="Workflow">
+      <div class="slide-content">
+        <span class="eyebrow animate-in">Development · AI Workflow</span>
+        <h2 class="animate-in delay-1">5-Agent Continuous Handoff Loop</h2>
+        <div class="custom-workflow animate-in delay-2">
+          <div class="workflow-brain">
+            <div class="brain-title">🧠 The Shared Brain</div>
+            <div class="brain-files">
+              <span class="file-badge">MEMORY.md</span>
+              <span class="file-badge">PRD.md</span>
+            </div>
+          </div>
+          
+          <div class="workflow-connections">
+            <div class="conn-line">↕</div>
+            <div class="conn-line">↕</div>
+            <div class="conn-line">↕</div>
+            <div class="conn-line">↕</div>
+          </div>
+
+          <div class="workflow-agents">
+            <div class="agent-node">
+              <div class="node-icon" style="background: #3c2240; color: #d946ef;">🧠</div>
+              <div class="node-name">Architect</div>
+              <div class="node-model">Gemini Pro / Opus</div>
+            </div>
+            <div class="agent-arrow">HANDOFF →</div>
+            
+            <div class="agent-node">
+              <div class="node-icon" style="background: #1e3a8a; color: #3b82f6;">🏗️</div>
+              <div class="node-name">Builder</div>
+              <div class="node-model">Composer / Kimi</div>
+            </div>
+            <div class="agent-arrow">HANDOFF →</div>
+            
+            <div class="agent-node">
+              <div class="node-icon" style="background: #14532d; color: #22c55e;">⚙️</div>
+              <div class="node-name">Engineer</div>
+              <div class="node-model">ChatGPT 5.5</div>
+            </div>
+            <div class="agent-arrow">HANDOFF →</div>
+            
+            <div class="agent-node">
+              <div class="node-icon" style="background: #7f1d1d; color: #ef4444;">🧪</div>
+              <div class="node-name">QA Tester</div>
+              <div class="node-model">Opus 4.7</div>
+            </div>
+          </div>
+          
+          <div class="workflow-loop-back">
+            <svg width="100%" height="40" preserveAspectRatio="none">
+              <path d="M 90% 10 L 90% 30 L 10% 30 L 10% 10" fill="none" stroke="var(--clr-accent)" stroke-width="2" stroke-dasharray="6,6" />
+              <polygon points="5,15 15,15 10,5" fill="var(--clr-accent)" />
+            </svg>
+            <div class="loop-label">Iterate</div>
+          </div>
+        </div>
+        <div class="insight animate-in delay-3" style="margin-top: 1.5rem;">
+          <strong>The "EXECUTE HANDOFF" Protocol:</strong> No agent works in a silo. By using a centralized markdown state, we can seamlessly swap to the most specialized AI model for the current task without losing context.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Thank You (Index 11) -->
+    <section class="slide" data-bg="gradient-warm" data-category="End">
+      <div class="slide-content center-content">
+        <span class="eyebrow animate-in">End</span>
+        <h1 class="title-hero animate-in delay-1">Thank You<span class="dot">.</span></h1>
+        <p class="subtitle animate-in delay-2">Questions & Discussion</p>
+        <div class="meta animate-in delay-3">
+          <span>Signet Solutions</span>
+          <span class="divider">•</span>
+          <span>nazrani.com</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prevBtn" aria-label="Previous slide">‹</button>
+    <div class="progress-dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn" aria-label="Next slide">›</button>
+    <span class="slide-counter" id="counter"></span>
+  </div>
+
+  <script src="deck.js"></script>
+</body>
+</html>
